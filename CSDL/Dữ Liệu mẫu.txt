@@ -1,0 +1,93 @@
+USE QuanLyMyCay;
+GO
+
+INSERT INTO VITRI (MaVT, TenVT, TenBP, LuongCoBan, DonGiaGio) VALUES
+('VT01', N'Nhân viên phục vụ', N'Phục vụ',  NULL, 25000),
+('VT02', N'Nhân viên bếp',     N'Bếp',      NULL, 28000),
+('VT03', N'Thu ngân',          N'Thu ngân', NULL, 25000);
+
+
+INSERT INTO NHANVIEN (MaNV, MaVT, HoTen, NgaySinh, GioiTinh, DienThoai, Email, SoCCCD, NgayVaoLam, HinhThuc, TrangThai) VALUES
+('NV001', 'VT01', N'Lê Thị Ngọc Ánh',  '2004-11-05', N'Nữ',  '0912345601', 'anh.le@sasin.vn',     '001304001122', '2025-06-01', N'Bán thời gian', N'Đang làm'),
+('NV002', 'VT02', N'Hoàng Hoàng Hải',  '2003-01-18', N'Nam', '0912345602', 'hai.hoang@sasin.vn',  '001203002233', '2025-08-10', N'Bán thời gian', N'Đang làm'),
+('NV003', 'VT03', N'Ngô Lan Hương',    '2005-09-25', N'Nữ',  '0912345603', 'huong.ngo@sasin.vn',  '001305003344', '2026-01-05', N'Bán thời gian', N'Đang làm'),
+('NV004', 'VT01', N'Trần Minh Quân',   '2004-04-14', N'Nam', '0912345604', 'quan.tran@sasin.vn',  '001204004455', '2026-02-01', N'Bán thời gian', N'Đang làm'),
+('NV005', 'VT02', N'Nguyễn Đức Trọng', '2003-10-22', N'Nam', '0912345605', 'trong.nguyen@sasin.vn','001203005566', '2026-03-10', N'Bán thời gian', N'Đang làm'),
+('NV006', 'VT03', N'Phạm Thu Trang',   '2005-02-17', N'Nữ',  '0912345606', 'trang.pham@sasin.vn', '001305006677', '2026-04-15', N'Bán thời gian', N'Đang làm');
+
+
+INSERT INTO TAIKHOAN (TenDangNhap, MaNV, MatKhau, VaiTro, TrangThaiKhoa) VALUES
+('anh.le',       'NV001', '123', N'Nhân viên', 0),
+('hai.hoang',    'NV002', '123', N'Nhân viên', 0),
+('huong.ngo',    'NV003', '123', N'Nhân viên', 1),
+('quan.tran',    'NV004', '123', N'Nhân viên', 0),
+('trong.nguyen', 'NV005', '123', N'Nhân viên', 0),
+('trang.pham',   'NV006', '123', N'Nhân viên', 0);
+
+
+INSERT INTO CALAM (MaCa, TenCa, GioBatDau, GioKetThuc) VALUES
+('CA1', N'Ca sáng',  '08:00:00', '12:00:00'),
+('CA2', N'Ca chiều', '13:00:00', '17:00:00'),
+('CA3', N'Ca tối',   '17:30:00', '22:00:00');
+
+INSERT INTO LICHRANH (MaLichRanh, MaNV, MaCa, Ngay, TrangThai) VALUES
+(1,  'NV001', 'CA1', '2026-12-21', N'Đã phân ca'),
+(2,  'NV001', 'CA3', '2026-12-22', N'Đã phân ca'),
+(3,  'NV002', 'CA2', '2026-12-21', N'Đã phân ca'),
+(4,  'NV002', 'CA3', '2026-12-22', N'Đã phân ca'),
+(5,  'NV003', 'CA1', '2026-12-22', N'Đã phân ca'),
+(6,  'NV004', 'CA2', '2026-12-23', N'Đã phân ca'),
+(7,  'NV005', 'CA3', '2026-12-23', N'Đã phân ca'),
+(8,  'NV006', 'CA1', '2026-12-23', N'Đã phân ca'),
+(9,  'NV001', 'CA2', '2026-12-24', N'Chờ xếp ca'),
+(10, 'NV005', 'CA1', '2026-12-24', N'Chờ xếp ca'),
+(11, 'NV006', 'CA3', '2026-12-24', N'Chờ xếp ca');
+
+INSERT INTO PHANCA (MaPhanCa, MaLichRanh, NguoiLap, TrangThai, GhiChu) VALUES
+(1, 1, 'chucuahang', N'Đã chốt', N'Đúng lịch đăng ký'),
+(2, 2, 'chucuahang', N'Đã chốt', N'Ca đông khách'),
+(3, 3, 'chucuahang', N'Đã chốt', NULL),
+(4, 4, 'chucuahang', N'Đã chốt', NULL),
+(5, 5, 'chucuahang', N'Đã chốt', NULL),
+(6, 6, 'chucuahang', N'Chờ làm', N'Thay thế khi cần'),
+(7, 7, 'chucuahang', N'Đã chốt', N'Phụ bếp ca tối'),
+(8, 8, 'chucuahang', N'Đã chốt', NULL);
+
+INSERT INTO CHAMCONG (MaCC, MaPhanCa, GioVao, GioRa, TrangThaiXacNhan) VALUES
+(1, 1, '07:55:00', '12:05:00', N'Đã xác nhận'),
+(2, 2, '17:28:00', '22:02:00', N'Đã xác nhận'),
+(3, 3, '13:10:00', '17:00:00', N'Đi muộn'),
+(4, 4, '17:25:00', '22:15:00', N'Đã xác nhận'),
+(5, 5, '08:00:00', '12:00:00', N'Chờ xác nhận'),
+(6, 7, '17:29:00', '22:00:00', N'Đã xác nhận'),
+(7, 8, '08:08:00', '12:00:00', N'Đi muộn');
+
+INSERT INTO HOPDONGLD (MaHD, MaNV, LoaiHD, NgayBD, NgayKT, LuongThoaThuan, TrangThai, TepScan) VALUES
+('HD001', 'NV001', N'Bán thời gian', '2025-06-01', '2027-05-31', 25000, N'Còn hiệu lực', 'scan/hd001.pdf'),
+('HD002', 'NV002', N'Bán thời gian', '2025-08-10', '2026-12-31', 28000, N'Sắp hết hạn',  'scan/hd002.pdf'),
+('HD003', 'NV003', N'Thử việc',      '2026-01-05', '2026-03-05', 25000, N'Còn hiệu lực', NULL),
+('HD004', 'NV004', N'Bán thời gian', '2026-02-01', '2027-01-31', 25000, N'Còn hiệu lực', 'scan/hd004.pdf'),
+('HD005', 'NV005', N'Bán thời gian', '2026-03-10', '2027-03-09', 28000, N'Còn hiệu lực', 'scan/hd005.pdf'),
+('HD006', 'NV006', N'Bán thời gian', '2026-04-15', '2027-04-14', 25000, N'Còn hiệu lực', 'scan/hd006.pdf');
+
+INSERT INTO BANGLUONG (MaBangLuong, MaNV, Thang, Nam, NgayCong, GioLamThem, LuongTheoCong, LuongLamThem, TongPhuCap, TongThuong, TongKhoanTru, ThucLinh) VALUES
+(1, 'NV001', 12, 2026, 24, 4, 2400000, 100000, 200000, 300000, 100000, 2900000),
+(2, 'NV002', 12, 2026, 22, 2, 2464000,  56000, 200000,      0,  50000, 2670000),
+(3, 'NV003', 12, 2026, 20, 0, 2000000,      0,      0, 200000,      0, 2200000),
+(4, 'NV004', 12, 2026, 18, 2, 1800000,  50000, 200000,      0,      0, 2050000),
+(5, 'NV005', 12, 2026, 20, 3, 2240000,  84000, 200000, 150000,      0, 2674000),
+(6, 'NV006', 12, 2026, 21, 0, 2100000,      0, 200000,      0,  50000, 2250000);
+
+INSERT INTO KHOANKHAC (MaBangLuong, TenKhoan, Loai, SoTien, LyDo) VALUES
+(1, N'Phụ cấp gửi xe',       N'Phụ cấp',  200000, N'Hỗ trợ vé tháng'),
+(1, N'Thưởng chuyên cần',    N'Thưởng',   300000, N'Đủ công tháng 12'),
+(1, N'Đi muộn',              N'Khấu trừ', 100000, N'Trễ 2 buổi sáng'),
+(2, N'Phụ cấp gửi xe',       N'Phụ cấp',  200000, N'Hỗ trợ vé tháng'),
+(2, N'Phạt vi phạm nội quy', N'Khấu trừ',  50000, N'Quên đồng phục'),
+(3, N'Thưởng doanh số',      N'Thưởng',   200000, N'Đạt KPI tháng 12'),
+(4, N'Phụ cấp gửi xe',       N'Phụ cấp',  200000, N'Hỗ trợ vé tháng'),
+(5, N'Phụ cấp gửi xe',       N'Phụ cấp',  200000, N'Hỗ trợ vé tháng'),
+(5, N'Thưởng tăng ca',       N'Thưởng',   150000, N'Hỗ trợ bếp giờ cao điểm'),
+(6, N'Phụ cấp gửi xe',       N'Phụ cấp',  200000, N'Hỗ trợ vé tháng'),
+(6, N'Đi muộn',              N'Khấu trừ',  50000, N'Trễ 1 buổi sáng');
+GO
